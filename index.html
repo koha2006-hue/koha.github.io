@@ -3,11 +3,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello GitHub</title>
   <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f5f6fa; color: #18223c; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .demo-header { height: 88px; max-width: 1160px; margin: auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; }
+    .demo-brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 750; letter-spacing: -.6px; }
+    .demo-logo { display: grid; place-items: center; width: 38px; height: 38px; background: #3863ef; color: white; border-radius: 12px; }
+    .demo-badge { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #dfe4ef; border-radius: 30px; padding: 8px 12px; font-size: 12px; font-weight: 600; color: #647087; background: #fff; }
+    .demo-dot { width: 7px; height: 7px; border-radius: 50%; background: #3863ef; }
+    .demo-main { max-width: 1096px; margin: 64px auto 100px; padding: 0 32px; }
+    .demo-hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; align-items: center; }
+    .demo-eyebrow { font-size: 11px; font-weight: 750; letter-spacing: 2px; text-transform: uppercase; color: #3863ef; margin: 0 0 22px; }
+    h1 { font-size: clamp(38px, 5.5vw, 64px); line-height: 1.08; letter-spacing: -3px; margin: 0 0 24px; font-weight: 750; }
+    h1 span { color: #3863ef; }
+    .demo-description { max-width: 390px; color: #748096; font-size: 16px; line-height: 1.8; }
+    .demo-hint { margin-top: 32px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: #455571; }
+    .demo-preview { background: #fff; border: 1px solid #e6e9f1; border-radius: 22px; box-shadow: 0 24px 70px #2637560c; transform: rotate(2deg); overflow: hidden; }
+    .demo-preview-top { background: #3863ef; color: white; padding: 23px; display: flex; gap: 12px; align-items: center; }
+    .demo-avatar { width: 40px; height: 40px; display: grid; place-items: center; background: #ffffff26; border-radius: 13px; }
+    .demo-preview-top strong { display: block; font-size: 14px; }
+    .demo-preview-top small { display: block; margin-top: 5px; color: #dce5ff; font-size: 11px; }
+    .demo-messages { padding: 28px 22px 12px; font-size: 13px; line-height: 1.6; }
+    .demo-bubble { background: #f1f4f9; border-radius: 12px 12px 12px 3px; padding: 13px 16px; max-width: 86%; margin-bottom: 14px; }
+    .demo-bubble.reply { margin-left: auto; background: #edf2ff; color: #3863ef; border-radius: 12px 12px 3px 12px; }
+    .demo-preview-footer { padding: 0 22px 20px; font-size: 10px; color: #98a2b4; text-align: center; }
+    .demo-reset { margin-top: 72px; border: 1px solid #e3e7f0; border-radius: 16px; padding: 26px 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; background: #ffffffb3; }
+    .demo-reset h2 { font-size: 15px; margin: 0 0 7px; }
+    .demo-reset p { margin: 0; font-size: 13px; line-height: 1.7; color: #748096; }
+    #clear-localstorage { flex-shrink: 0; display: inline-flex; align-items: center; gap: 9px; border: 1px solid #dce2ed; background: white; color: #344361; padding: 13px 18px; border-radius: 9px; font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; transition: background .2s, border-color .2s, transform .2s; }
+    #clear-localstorage:hover { border-color: #3863ef; background: #f0f4ff; transform: translateY(-1px); }
+    #clear-localstorage:focus-visible { outline: 3px solid #9bb1ff; outline-offset: 4px; }
+    .demo-bottom { margin-top: 25px; display: flex; justify-content: space-between; gap: 20px; font-size: 11px; color: #8b96aa; }
+    @media (max-width: 700px) { .demo-header { height: 76px; padding: 0 24px; } .demo-main { margin-top: 36px; padding: 0 24px; } .demo-hero { grid-template-columns: 1fr; gap: 36px; } h1 { letter-spacing: -1.8px; } .demo-preview { max-width: 420px; width: 100%; transform: none; } .demo-reset { margin-top: 40px; align-items: flex-start; flex-direction: column; padding: 24px; } .demo-bottom { flex-direction: column; gap: 8px; padding-bottom: 50px; } }
+    @media (prefers-reduced-motion: reduce) { #clear-localstorage { transition: none; } }
+  </style>
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-  <h1>Xin chào! Đây là trang HTML của tôi 🚀</h1>
+  <header class="demo-header">
+    <div class="demo-brand"><span class="demo-logo" aria-hidden="true">s.</span> SOP<span class="demo-brand-label">/ koha chat</span></div>
+  </header>
+  <main class="demo-main">
+    <section class="demo-hero" aria-labelledby="demo-title">
+      <div>
+        <p class="demo-eyebrow">Create New Customer Fchat</p>
+        <h1 id="demo-title">HELLO WORLD<br>A New <span>Customer.</span></h1>
+        <p class="demo-description">Welcome to the SOP livechat.</p>
+        <p class="demo-hint"><span aria-hidden="true">↘</span> Open the chat bubble in the bottom-right corner</p>
+      </div>
+      <div class="demo-preview" role="img" aria-label="Illustration of a friendly support conversation">
+        <div class="demo-preview-top"><span class="demo-avatar" aria-hidden="true">✦</span><div><strong>A friendly face, one message away</strong><small>SOP Support</small></div></div>
+        <div class="demo-messages"><div class="demo-bubble">Hi there! 👋<br>How can we help you today?</div><div class="demo-bubble reply">I'd love to learn more about livechat.</div><div class="demo-bubble">You're in the right place. Let's talk! ✨</div></div>
+        <div class="demo-preview-footer">A preview of what's possible</div>
+      </div>
+    </section>
+    <section class="demo-reset" aria-labelledby="reset-title">
+      <div><h2 id="reset-title">Try a fresh start</h2><p>Clear this site's local storage and create new customer.</p></div>
+      <button type="button" id="clear-localstorage"><span aria-hidden="true">↻</span> Clear local storage</button>
+    </section>
+    <footer class="demo-bottom"><span>SOP Livechat</span></footer>
+  </main>
+  <script>
+    document.getElementById('clear-localstorage').addEventListener('click', function () {
+      localStorage.clear();
+      window.location.reload();
+    });
+  </script>
       <script>
       !(function () {
         const livechatUrl = 'https://portal-sop-stg.fpt.vn/livechat-service/widget.css';

@@ -1,0 +1,36 @@
+body { min-height: 100vh; background: #260705; color: #fff7e6; isolation: isolate; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -2; background: url("assets/skyline-background.png") center 30% / cover no-repeat; }
+body::after { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(90deg, #200302b8, #26040366 45%, transparent 76%), linear-gradient(0deg, #190302ed, transparent 65%); pointer-events: none; }
+.demo-header { max-width: 1320px; height: 96px; border-bottom: 1px solid #ffda8b30; }
+.demo-brand { color: #fff1d1; }
+.demo-brand-label { font-weight: 400; color: #f1cfaf; }
+.demo-logo { color: #5d160b; background: linear-gradient(135deg, #fff0b8, #d99c34); box-shadow: 0 4px 24px #ffbd3e30; }
+.demo-main { max-width: 1256px; margin-top: 0; margin-bottom: 40px; }
+.demo-hero { min-height: 680px; grid-template-columns: 1fr; align-items: center; padding: 90px 0 48px; }
+.demo-hero > div:first-child { max-width: 560px; }
+.demo-eyebrow { color: #ffda8b; letter-spacing: 3px; }
+h1 { font-size: clamp(44px, 5.4vw, 72px); text-shadow: 0 3px 32px #30000066; }
+h1 span { color: #ffdc88; }
+.demo-description { color: #f4dcd0; max-width: 370px; text-shadow: 0 1px 12px #210000; }
+.demo-hint { color: #ffe5b6; line-height: 1.7; }
+.demo-hint > span { border: 1px solid #ffdb8a60; border-radius: 50%; width: 30px; height: 30px; display: grid; place-items: center; flex-shrink: 0; }
+.demo-preview { display: none; }
+.demo-reset { margin-top: 0; background: #320b09b8; border-color: #ffd28442; backdrop-filter: blur(20px); box-shadow: 0 16px 48px #15000030; }
+.demo-reset h2 { color: #fff0cc; font-size: 17px; }
+.demo-reset p { color: #dec2af; }
+#clear-localstorage { background: linear-gradient(135deg, #ffe6a3, #e3af51); border-color: #ffdd92; color: #54220c; box-shadow: 0 4px 20px #d38b2026; }
+#clear-localstorage:hover { background: #ffedbe; border-color: #fff0c7; }
+#clear-localstorage:focus-visible { outline-color: #ffe6a3; }
+.demo-bottom { color: #e5c8a5; }
+@media (min-width: 1600px) { .demo-hero { min-height: 74vh; } }
+@media (max-width: 700px) {
+  body::before { background-position: 65% top; }
+  body::after { background: linear-gradient(0deg, #190302fa 4%, #260403b8 50%, #26040326); }
+  .demo-header { height: 80px; }
+  .demo-brand { font-size: 17px; gap: 8px; }
+  .demo-main { margin-top: 0; }
+  .demo-hero { min-height: 660px; padding-top: 260px; padding-bottom: 30px; align-items: end; }
+  .demo-description { font-size: 15px; }
+  .demo-hint { margin-top: 22px; font-size: 12px; }
+  .demo-reset { margin-top: 0; }
+}
